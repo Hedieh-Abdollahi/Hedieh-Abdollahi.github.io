@@ -1,1602 +1,272 @@
 /* =====================================================
-   Hedieh Abdollahi Academic Website
-   ICREA-style profile layout
-   Dark academic theme
-   Frosted / glass / colorful-light name effect
-===================================================== */
-
-
-/* =====================================================
-   FONTS
-===================================================== */
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
-
-
-/* =====================================================
-   RESET
-===================================================== */
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
-body{
-  background:
-    radial-gradient(
-      circle at 15% 5%,
-      rgba(91,75,158,.08),
-      transparent 28%
-    ),
-    linear-gradient(
-      180deg,
-      #0b0d10 0%,
-      #11151d 45%,
-      #1a1f2e 100%
-    );
-
-  color:#f5f5f5;
-
-  font-family:'Outfit',sans-serif;
-
-  line-height:1.8;
-
-  font-size:17px;
-}
-
-
-/* =====================================================
-   TEXT SELECTION
-===================================================== */
-
-::selection{
-  background:#5b4b9e;
-  color:#111315;
-}
-
-
-/* =====================================================
-   GENERAL CONTAINER
-===================================================== */
-
-.container{
-  width:min(1180px,90%);
-  margin:auto;
-}
-
-.narrow{
-  max-width:850px;
-}
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-header .container{
-  position:relative;
-  z-index:1;
-}
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-nav{
-  display:flex;
-  justify-content:flex-start;
-  align-items:center;
-  height:82px;
-}
-
-.logo{
-  text-decoration:none;
-  display:flex;
-  align-items:center;
-}
-
-nav ul{
-  list-style:none;
-  display:flex;
-  gap:38px;
-}
-
-nav ul li a{
-  text-decoration:none;
-
-  color:#ececec;
-
-  font-size:.95rem;
-
-  letter-spacing:1px;
-
-  transition:.3s;
-
-  padding-bottom:4px;
-
-  border-bottom:2px solid transparent;
-}
-
-nav ul li a:hover,
-nav ul li a.active{
-  color:#8f83d1;
-
-  border-bottom-color:#8f83d1;
-}
-
-
-/* =====================================================
-   PROFILE
-===================================================== */
-
-.profile{
-  padding-top:70px;
-  padding-bottom:20px;
-}
-
-.profile-grid{
-  display:grid;
-
-  grid-template-columns:320px 1fr;
-
-  gap:70px;
-
-  align-items:start;
-}
-
-
-/* =====================================================
-   PROFILE PHOTO
-===================================================== */
-
-.profile-photo{
-  text-align:center;
-
-  animation:
-    fadeIn 1.5s ease;
-}
-
-.profile-photo img{
-  width:100%;
-
-  max-width:300px;
-
-  height:300px;
-
-  object-fit:cover;
-
-  border-radius:50%;
-
-  border:3px solid rgba(255,255,255,.35);
-
-  padding:8px;
-
-  transition:.4s;
-}
-
-.profile-photo img:hover{
-  transform:translateY(-5px);
-
-  box-shadow:
-    0 0 35px rgba(91,75,158,.15);
-}
-
-
-/* =====================================================
-   PROFILE MAIN
-===================================================== */
-
-.profile-main{
-  animation:
-    fadeIn 1.2s ease;
-}
-
-
-/* =====================================================
-   SMALL TITLE
-===================================================== */
-
-.small-title{
-  background:
-    linear-gradient(
-      90deg,
-      #1e3a8a,
-      #3b82f6,
-      #60a5fa
-    );
-
-  -webkit-background-clip:text;
-  background-clip:text;
-
-  -webkit-text-fill-color:transparent;
-
-  letter-spacing:5px;
-
-  font-size:.78rem;
-
-  text-transform:uppercase;
-
-  margin-bottom:12px;
-}
-
-
-/* =====================================================
-   GOOGLE-DOODLE-INSPIRED NAME CONTAINER
+   ICY GLASS / BLUE STAR NAME
 ===================================================== */
 
 .doodle-name{
   position:relative;
-
   display:inline-block;
-
-  padding:
-    35px
-    10px
-    45px;
-
+  padding:28px 10px 34px;
   isolation:isolate;
+}
 
-  overflow:visible;
+/* -----------------------------------------------------
+   Blue star field
+----------------------------------------------------- */
+
+.star-field{
+  position:absolute;
+  inset:-45px -70px;
+  z-index:-3;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.star-field span{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:rgba(190,225,255,.95);
+  box-shadow:
+    0 0 5px rgba(90,175,255,.9),
+    0 0 12px rgba(55,145,255,.55);
+  animation:starTwinkle 4s ease-in-out infinite;
+}
+
+/* individual stars */
+
+.star-field span:nth-child(1){left:4%;top:25%;width:2px;height:2px;}
+.star-field span:nth-child(2){left:9%;top:70%;width:4px;height:4px;}
+.star-field span:nth-child(3){left:14%;top:42%;width:2px;height:2px;}
+.star-field span:nth-child(4){left:19%;top:15%;width:3px;height:3px;}
+.star-field span:nth-child(5){left:24%;top:82%;width:2px;height:2px;}
+
+.star-field span:nth-child(6){left:30%;top:32%;width:3px;height:3px;}
+.star-field span:nth-child(7){left:35%;top:67%;width:2px;height:2px;}
+.star-field span:nth-child(8){left:40%;top:12%;width:4px;height:4px;}
+.star-field span:nth-child(9){left:45%;top:88%;width:2px;height:2px;}
+.star-field span:nth-child(10){left:50%;top:24%;width:2px;height:2px;}
+
+.star-field span:nth-child(11){left:55%;top:76%;width:3px;height:3px;}
+.star-field span:nth-child(12){left:60%;top:10%;width:2px;height:2px;}
+.star-field span:nth-child(13){left:65%;top:45%;width:4px;height:4px;}
+.star-field span:nth-child(14){left:70%;top:84%;width:2px;height:2px;}
+.star-field span:nth-child(15){left:75%;top:20%;width:3px;height:3px;}
+
+.star-field span:nth-child(16){left:80%;top:58%;width:2px;height:2px;}
+.star-field span:nth-child(17){left:85%;top:8%;width:4px;height:4px;}
+.star-field span:nth-child(18){left:90%;top:38%;width:2px;height:2px;}
+.star-field span:nth-child(19){left:95%;top:72%;width:3px;height:3px;}
+.star-field span:nth-child(20){left:12%;top:92%;width:2px;height:2px;}
+
+.star-field span:nth-child(21){left:28%;top:5%;width:2px;height:2px;}
+.star-field span:nth-child(22){left:47%;top:52%;width:3px;height:3px;}
+.star-field span:nth-child(23){left:63%;top:92%;width:2px;height:2px;}
+.star-field span:nth-child(24){left:78%;top:67%;width:3px;height:3px;}
+.star-field span:nth-child(25){left:88%;top:18%;width:2px;height:2px;}
+
+.star-field span:nth-child(26){left:3%;top:52%;width:2px;height:2px;}
+.star-field span:nth-child(27){left:34%;top:94%;width:3px;height:3px;}
+.star-field span:nth-child(28){left:57%;top:38%;width:2px;height:2px;}
+.star-field span:nth-child(29){left:72%;top:4%;width:2px;height:2px;}
+.star-field span:nth-child(30){left:93%;top:90%;width:3px;height:3px;}
+
+.star-field span:nth-child(3n){
+  animation-delay:1.2s;
+}
+
+.star-field span:nth-child(4n){
+  animation-delay:2.1s;
+}
+
+@keyframes starTwinkle{
+  0%,100%{
+    opacity:.35;
+    transform:scale(.75);
+  }
+
+  50%{
+    opacity:1;
+    transform:scale(1.35);
+  }
 }
 
 
-/* =====================================================
-   MAIN NAME
-===================================================== */
+/* -----------------------------------------------------
+   Very subtle blue atmospheric glow
+----------------------------------------------------- */
+
+.icy-atmosphere{
+  position:absolute;
+  z-index:-2;
+  inset:-50px -80px;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(90,165,255,.16) 0%,
+      rgba(50,120,220,.08) 30%,
+      rgba(20,60,120,.03) 55%,
+      transparent 75%
+    );
+
+  filter:blur(18px);
+  pointer-events:none;
+}
+
+
+/* -----------------------------------------------------
+   Main glass lettering
+----------------------------------------------------- */
 
 .doodle-text{
   position:relative;
-
   display:flex;
-
   align-items:center;
-
-  flex-wrap:wrap;
+  justify-content:center;
 
   margin:0;
 
   font-family:'Outfit',sans-serif;
-
-  font-size:
-    clamp(3rem,5.2vw,5rem);
-
+  font-size:clamp(3rem,6vw,5.8rem);
   font-weight:600;
-
+  letter-spacing:-2px;
   line-height:.95;
 
-  letter-spacing:-3px;
-
-  z-index:10;
+  color:rgba(225,245,255,.28);
 
   /*
-     Icy / transparent appearance
+     The letters are transparent enough to reveal
+     the blue star field underneath.
   */
-
-  color:rgba(255,255,255,.90);
-
-  background:
-    linear-gradient(
-      120deg,
-      #ffffff 0%,
-      #dcecff 12%,
-      #ffffff 24%,
-      #b7d0e8 39%,
-      #ffffff 51%,
-      #eaf5ff 64%,
-      #b9d4ec 78%,
-      #ffffff 91%,
-      #dcecff 100%
-    );
-
-  background-size:300% 300%;
-
-  -webkit-background-clip:text;
-
-  background-clip:text;
-
-  -webkit-text-fill-color:transparent;
+  -webkit-text-fill-color:rgba(225,245,255,.24);
 
   /*
-     Glass / dimensional glow
+     Frosted glass edge
   */
+  -webkit-text-stroke:1px rgba(205,235,255,.72);
+
+  text-shadow:
+    0 0 3px rgba(255,255,255,.9),
+    0 0 12px rgba(120,190,255,.65),
+    0 0 28px rgba(50,135,255,.35);
 
   filter:
-    drop-shadow(
-      0 2px 1px rgba(255,255,255,.35)
-    )
-    drop-shadow(
-      0 5px 8px rgba(0,0,0,.45)
-    )
-    drop-shadow(
-      0 0 18px rgba(170,210,255,.20)
-    );
+    drop-shadow(0 8px 14px rgba(0,30,80,.35));
 
-  animation:
-    glassMovement 8s ease-in-out infinite;
-
-  white-space:normal;
+  /*
+     Slight glass blur/refraction feeling
+  */
+  backdrop-filter:blur(2px);
 }
 
 
-/* =====================================================
-   INDIVIDUAL LETTER MOVEMENT
-===================================================== */
+/* -----------------------------------------------------
+   Individual letters
+----------------------------------------------------- */
 
 .doodle-text span:not(.name-space){
   position:relative;
 
-  display:inline-block;
-
-  transform-origin:center bottom;
-
-  transition:
-    transform .4s ease,
-    filter .4s ease;
-}
-
-.doodle-text span:nth-child(1){
-  transform:rotate(-2deg);
-}
-
-.doodle-text span:nth-child(2){
-  transform:rotate(1deg);
-}
-
-.doodle-text span:nth-child(3){
-  transform:rotate(-1deg);
-}
-
-.doodle-text span:nth-child(4){
-  transform:rotate(2deg);
-}
-
-.doodle-text span:nth-child(5){
-  transform:rotate(-1deg);
-}
-
-.doodle-text span:nth-child(6){
-  transform:rotate(1deg);
-}
-
-.doodle-text span:nth-child(8){
-  transform:rotate(-1deg);
-}
-
-.doodle-text span:nth-child(9){
-  transform:rotate(2deg);
-}
-
-.doodle-text span:nth-child(10){
-  transform:rotate(-2deg);
-}
-
-.doodle-text span:nth-child(11){
-  transform:rotate(1deg);
-}
-
-.doodle-text span:nth-child(12){
-  transform:rotate(-1deg);
-}
-
-.doodle-text span:nth-child(13){
-  transform:rotate(2deg);
-}
-
-.doodle-text span:nth-child(14){
-  transform:rotate(-1deg);
-}
-
-.doodle-text span:nth-child(15){
-  transform:rotate(1deg);
-}
-
-
-/* =====================================================
-   SPACE BETWEEN FIRST AND LAST NAME
-===================================================== */
-
-.name-space{
-  display:inline-block;
-
-  width:.30em;
-}
-
-
-/* =====================================================
-   SOFT LIGHT FIELD BEHIND NAME
-===================================================== */
-
-.doodle-glow{
-  position:absolute;
-
-  inset:
-    -80px
-    -120px;
-
-  z-index:0;
-
-  background:
-
-    /* BLUE */
-
-    radial-gradient(
-      circle at 8% 50%,
-      rgba(50,145,255,.55) 0,
-      rgba(50,145,255,.18) 8%,
-      transparent 25%
-    ),
-
-    /* RED / PINK */
-
-    radial-gradient(
-      circle at 25% 18%,
-      rgba(255,70,120,.50) 0,
-      rgba(255,70,120,.15) 8%,
-      transparent 25%
-    ),
-
-    /* YELLOW */
-
-    radial-gradient(
-      circle at 43% 80%,
-      rgba(255,205,55,.50) 0,
-      rgba(255,205,55,.14) 8%,
-      transparent 25%
-    ),
-
-    /* PURPLE */
-
-    radial-gradient(
-      circle at 62% 20%,
-      rgba(140,80,255,.55) 0,
-      rgba(140,80,255,.16) 8%,
-      transparent 25%
-    ),
-
-    /* GREEN */
-
-    radial-gradient(
-      circle at 80% 75%,
-      rgba(35,220,175,.50) 0,
-      rgba(35,220,175,.15) 8%,
-      transparent 25%
-    ),
-
-    /* ORANGE */
-
-    radial-gradient(
-      circle at 96% 35%,
-      rgba(255,125,50,.48) 0,
-      rgba(255,125,50,.14) 8%,
-      transparent 25%
-    );
-
-  filter:blur(20px);
-
-  opacity:.9;
-
-  animation:
-    atmosphere 10s ease-in-out infinite alternate;
-}
-
-
-/* =====================================================
-   INDIVIDUAL GLOWING LIGHTS
-===================================================== */
-
-.light-orbit{
-  position:absolute;
-
-  width:42px;
-  height:42px;
-
-  border-radius:50%;
-
-  z-index:4;
-
-  background:
-
-    radial-gradient(
-      circle at 30% 24%,
-      rgba(255,255,255,.98) 0%,
-      rgba(255,255,255,.65) 7%,
-      transparent 18%
-    ),
-
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(255,255,255,.95) 0%,
-      rgba(255,255,255,.12) 38%,
-      transparent 67%
-    );
-
-  box-shadow:
-    0 0 8px rgba(255,255,255,.7),
-    0 0 20px currentColor,
-    0 0 45px currentColor,
-    0 0 80px currentColor;
-
-  opacity:.9;
-
-  pointer-events:none;
-}
-
-
-/* =====================================================
-   BLUE LIGHT
-===================================================== */
-
-.light-blue{
-  color:#4da3ff;
-
-  background-color:#4da3ff;
-
-  top:5%;
-  left:4%;
-
-  animation:
-    bulbFloat1 6s ease-in-out infinite;
-}
-
-
-/* =====================================================
-   RED LIGHT
-===================================================== */
-
-.light-red{
-  color:#ff4f81;
-
-  background-color:#ff4f81;
-
-  top:65%;
-  left:22%;
-
-  width:32px;
-  height:32px;
-
-  animation:
-    bulbFloat2 7s ease-in-out infinite;
-}
-
-
-/* =====================================================
-   YELLOW LIGHT
-===================================================== */
-
-.light-yellow{
-  color:#ffd447;
-
-  background-color:#ffd447;
-
-  bottom:2%;
-  left:48%;
-
-  width:38px;
-  height:38px;
-
-  animation:
-    bulbFloat3 8s ease-in-out infinite;
-}
-
-
-/* =====================================================
-   GREEN LIGHT
-===================================================== */
-
-.light-green{
-  color:#35d7a2;
-
-  background-color:#35d7a2;
-
-  top:8%;
-  left:68%;
-
-  width:34px;
-  height:34px;
-
-  animation:
-    bulbFloat1 7s ease-in-out infinite reverse;
-}
-
-
-/* =====================================================
-   PURPLE LIGHT
-===================================================== */
-
-.light-purple{
-  color:#a66cff;
-
-  background-color:#a66cff;
-
-  bottom:12%;
-  right:16%;
-
-  width:40px;
-  height:40px;
-
-  animation:
-    bulbFloat2 9s ease-in-out infinite reverse;
-}
-
-
-/* =====================================================
-   ORANGE LIGHT
-===================================================== */
-
-.light-orange{
-  color:#ff914d;
-
-  background-color:#ff914d;
-
-  top:40%;
-  right:2%;
-
-  width:30px;
-  height:30px;
-
-  animation:
-    bulbFloat3 6s ease-in-out infinite reverse;
-}
-
-
-/* =====================================================
-   SHINE ACROSS GLASS
-===================================================== */
-
-.shine{
-  position:absolute;
-
-  top:-20px;
-  bottom:-20px;
-
-  left:-100px;
-
-  width:80px;
-
-  z-index:12;
-
+  /*
+     Frosted glass gradient
+  */
   background:
     linear-gradient(
-      90deg,
-      transparent,
-      rgba(255,255,255,.35),
-      transparent
-    );
-
-  transform:skewX(-18deg);
-
-  filter:blur(7px);
-
-  opacity:0;
-
-  pointer-events:none;
-
-  animation:
-    shinePass 7s ease-in-out infinite;
-}
-
-
-/* =====================================================
-   NAME ANIMATION
-===================================================== */
-
-@keyframes glassMovement{
-
-  0%{
-    background-position:0% 50%;
-  }
-
-  50%{
-    background-position:100% 50%;
-  }
-
-  100%{
-    background-position:0% 50%;
-  }
-
-}
-
-
-/* =====================================================
-   ATMOSPHERE ANIMATION
-===================================================== */
-
-@keyframes atmosphere{
-
-  0%{
-    transform:
-      translate(-8px,0)
-      scale(.97);
-
-    opacity:.65;
-  }
-
-  50%{
-    transform:
-      translate(6px,-5px)
-      scale(1.03);
-
-    opacity:.95;
-  }
-
-  100%{
-    transform:
-      translate(12px,5px)
-      scale(1);
-
-    opacity:.75;
-  }
-
-}
-
-
-/* =====================================================
-   BLUE / GREEN BULB ANIMATION
-===================================================== */
-
-@keyframes bulbFloat1{
-
-  0%{
-    transform:
-      translate(0,0)
-      scale(.92);
-  }
-
-  50%{
-    transform:
-      translate(8px,-10px)
-      scale(1.08);
-  }
-
-  100%{
-    transform:
-      translate(-5px,5px)
-      scale(.96);
-  }
-
-}
-
-
-/* =====================================================
-   RED / PURPLE BULB ANIMATION
-===================================================== */
-
-@keyframes bulbFloat2{
-
-  0%{
-    transform:
-      translate(0,0)
-      scale(1);
-  }
-
-  50%{
-    transform:
-      translate(-9px,7px)
-      scale(.88);
-  }
-
-  100%{
-    transform:
-      translate(5px,-5px)
-      scale(1.06);
-  }
-
-}
-
-
-/* =====================================================
-   YELLOW / ORANGE BULB ANIMATION
-===================================================== */
-
-@keyframes bulbFloat3{
-
-  0%{
-    transform:
-      translate(0,0);
-  }
-
-  50%{
-    transform:
-      translate(7px,-8px)
-      scale(1.1);
-  }
-
-  100%{
-    transform:
-      translate(-6px,4px)
-      scale(.94);
-  }
-
-}
-
-
-/* =====================================================
-   SHINE ANIMATION
-===================================================== */
-
-@keyframes shinePass{
-
-  0%{
-    left:-100px;
-    opacity:0;
-  }
-
-  12%{
-    opacity:.7;
-  }
-
-  28%{
-    left:110%;
-    opacity:0;
-  }
-
-  100%{
-    left:110%;
-    opacity:0;
-  }
-
-}
-
-
-/* =====================================================
-   NAME HOVER
-===================================================== */
-
-.doodle-name:hover .doodle-text{
-  filter:
-    drop-shadow(
-      0 2px 1px rgba(255,255,255,.5)
-    )
-    drop-shadow(
-      0 6px 12px rgba(0,0,0,.5)
-    )
-    drop-shadow(
-      0 0 30px rgba(150,210,255,.3)
-    );
-}
-
-.doodle-name:hover .light-orbit{
-  filter:
-    brightness(1.2)
-    blur(.1px);
-}
-
-
-/* =====================================================
-   TAGLINE
-===================================================== */
-
-.tagline{
-  color:#8f83d1;
-
-  font-size:1.02rem;
-
-  margin-bottom:30px;
-}
-
-
-/* =====================================================
-   CONTACT BOX
-===================================================== */
-
-.contact-box{
-  background:#181a1c;
-
-  border:
-    1px solid rgba(91,75,158,.3);
-
-  border-radius:8px;
-
-  padding:
-    24px
-    26px;
-
-  margin-bottom:30px;
-}
-
-.contact-box h4{
-  font-family:'Outfit',sans-serif;
-
-  font-size:1.05rem;
-
-  color:#8f83d1;
-
-  font-weight:600;
-
-  margin-bottom:16px;
-
-  letter-spacing:.5px;
-}
-
-.contact-row{
-  display:flex;
-
-  align-items:flex-start;
-
-  gap:12px;
-
-  margin-bottom:12px;
-
-  color:#d6d6d6;
-
-  font-size:.95rem;
-}
-
-.contact-row:last-child{
-  margin-bottom:0;
-}
-
-.contact-row i{
-  color:#8f83d1;
-
-  width:18px;
-
-  margin-top:3px;
-}
-
-.contact-row a{
-  color:#f5f5f5;
-
-  text-decoration:none;
-}
-
-.contact-row a:hover{
-  color:#8f83d1;
-}
-
-
-/* =====================================================
-   KEYWORDS
-===================================================== */
-
-.keywords{
-  display:flex;
-
-  flex-wrap:wrap;
-
-  gap:10px;
-
-  margin-bottom:30px;
-}
-
-.tag{
-  border:
-    1px solid rgba(91,75,158,.45);
-
-  color:#e6e6e6;
-
-  padding:
-    7px
-    16px;
-
-  border-radius:20px;
-
-  font-size:.82rem;
-
-  letter-spacing:.3px;
-
-  transition:.3s;
-}
-
-.tag:hover{
-  border-color:#8f83d1;
-
-  background:
-    rgba(91,75,158,.10);
-
-  transform:
-    translateY(-2px);
-}
-
-
-/* =====================================================
-   SOCIAL ICONS
-===================================================== */
-
-.social-icons{
-  display:flex;
-
-  flex-wrap:wrap;
-
-  gap:18px;
-
-  margin-bottom:18px;
-}
-
-.social-icons a{
-  width:46px;
-  height:46px;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  text-decoration:none;
-
-  color:#f5f5f5;
-
-  border:
-    1px solid rgba(91,75,158,.45);
-
-  border-radius:50%;
-
-  font-size:19px;
-
-  transition:.3s;
-}
-
-.social-icons a:hover{
-  background:
-    linear-gradient(
-      135deg,
-      #2b2559,
-      #5b4b9e,
-      #d97a3f
-    );
-
-  color:#111315;
-
-  transform:
-    translateY(-4px);
-
-  box-shadow:
-    0 8px 25px rgba(91,75,158,.20);
-}
-
-.nav-icons a{
-  border-color:
-    rgba(216,180,120,.6);
-}
-
-.nav-icons a.active{
-  background:
-    linear-gradient(
-      135deg,
-      #2b2559,
-      #5b4b9e,
-      #d97a3f
-    );
-
-  color:#111315;
-}
-
-
-/* =====================================================
-   PROFILE TABS
-===================================================== */
-
-.profile-tabs{
-  position:sticky;
-
-  top:82px;
-
-  background:
-    rgba(17,19,21,.98);
-
-  border-top:
-    1px solid rgba(91,75,158,.25);
-
-  border-bottom:
-    1px solid rgba(91,75,158,.25);
-
-  z-index:900;
-
-  backdrop-filter:
-    blur(12px);
-}
-
-.profile-tabs .container{
-  display:flex;
-
-  flex-wrap:wrap;
-
-  gap:8px;
-}
-
-.tab-btn{
-  background:none;
-
-  border:none;
-
-  color:#cfcfcf;
-
-  font-family:'Outfit',sans-serif;
-
-  font-size:.92rem;
-
-  letter-spacing:.5px;
-
-  padding:
-    18px
-    20px;
-
-  cursor:pointer;
-
-  border-bottom:
-    2px solid transparent;
-
-  transition:.25s;
-}
-
-.tab-btn:hover{
-  color:#f5f5f5;
-}
-
-.tab-btn.active{
-  color:#8f83d1;
-
-  border-bottom-color:#8f83d1;
-}
-
-
-/* =====================================================
-   PAGE SECTIONS
-===================================================== */
-
-.page-section{
-  padding:
-    20px
-    0
-    60px;
-
-  border-top:
-    1px solid rgba(91,75,158,.2);
-}
-
-
-/* =====================================================
-   SUBHEADINGS
-===================================================== */
-
-.subheading{
-  font-family:'Outfit',sans-serif;
-
-  font-size:1.1rem;
-
-  font-weight:600;
-
-  background:
-    linear-gradient(
-      90deg,
-      #1e3a8a,
-      #3b82f6,
-      #60a5fa
+      145deg,
+      rgba(255,255,255,.88) 0%,
+      rgba(215,240,255,.48) 18%,
+      rgba(130,195,240,.25) 42%,
+      rgba(245,252,255,.55) 68%,
+      rgba(130,195,240,.30) 100%
     );
 
   -webkit-background-clip:text;
-
   background-clip:text;
-
   -webkit-text-fill-color:transparent;
 
-  text-transform:uppercase;
+  /*
+     Subtle inner luminous edge
+  */
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,.95))
+    drop-shadow(0 0 9px rgba(90,175,255,.45));
 
-  letter-spacing:1px;
-
-  margin-top:24px;
-
-  margin-bottom:10px;
+  transition:
+    filter .35s ease,
+    transform .35s ease;
 }
 
 
-/* =====================================================
-   H2
-===================================================== */
+/* -----------------------------------------------------
+   Glass highlight
+----------------------------------------------------- */
 
-h2{
-  font-family:'Outfit',sans-serif;
-
-  font-size:2.1rem;
-
-  font-weight:600;
-
-  letter-spacing:.5px;
-
-  color:#ffffff;
-
-  margin-bottom:30px;
-
-  position:relative;
-}
-
-h2::after{
+.doodle-text span:not(.name-space)::after{
   content:"";
+  position:absolute;
+  left:8%;
+  top:8%;
+  width:65%;
+  height:18%;
 
-  display:block;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.75),
+    transparent
+  );
 
-  width:90px;
+  border-radius:50%;
+  filter:blur(5px);
 
-  height:2px;
+  opacity:.55;
+  transform:rotate(-12deg);
 
-  background:
-    linear-gradient(
-      90deg,
-      #2b2559,
-      #5b4b9e,
-      #d97a3f
-    );
-
-  margin-top:10px;
+  pointer-events:none;
 }
 
 
-/* =====================================================
-   PARAGRAPHS
-===================================================== */
+/* -----------------------------------------------------
+   Space between first and last name
+----------------------------------------------------- */
 
-p{
-  color:#d3d3d3;
-}
-
-
-/* =====================================================
-   RESEARCH
-===================================================== */
-
-.research-item{
-  padding:30px 0;
-}
-
-.research-item h3{
-  font-family:'Outfit',sans-serif;
-
-  font-size:1.3rem;
-
-  color:#ffffff;
-
-  margin-bottom:10px;
-}
-
-.research-item p{
-  max-width:800px;
-}
-
-hr{
-  border:none;
-
-  border-top:
-    1px solid rgba(91,75,158,.25);
-}
-
-
-/* =====================================================
-   PUBLICATIONS
-===================================================== */
-
-.publication-intro{
-  margin-bottom:35px;
-}
-
-.publication{
-  padding:24px 0;
-}
-
-.publication h3{
-  font-family:'Outfit',sans-serif;
-
-  font-size:1.15rem;
-
-  color:#ffffff;
-
-  margin-bottom:8px;
-}
-
-.publication p{
-  color:#cfcfcf;
-}
-
-
-/* =====================================================
-   BUTTONS
-===================================================== */
-
-.button{
+.name-space{
+  width:.28em;
   display:inline-block;
-
-  margin-top:20px;
-
-  padding:
-    14px
-    34px;
-
-  border:
-    1px solid #5b4b9e;
-
-  color:#f5f5f5;
-
-  text-decoration:none;
-
-  letter-spacing:1px;
-
-  transition:.35s;
-}
-
-.button:hover{
-  background:
-    linear-gradient(
-      90deg,
-      #2b2559,
-      #5b4b9e,
-      #d97a3f
-    );
-
-  color:#111315;
-
-  border-color:transparent;
-
-  transform:
-    translateY(-2px);
 }
 
 
-/* =====================================================
-   CONTACT SECTION
-===================================================== */
+/* -----------------------------------------------------
+   Gentle hover effect
+----------------------------------------------------- */
 
-#contact p{
-  margin-bottom:18px;
-}
+.doodle-name:hover .doodle-text span:not(.name-space){
+  filter:
+    drop-shadow(0 0 3px rgba(255,255,255,1))
+    drop-shadow(0 0 14px rgba(90,175,255,.75))
+    drop-shadow(0 0 30px rgba(50,135,255,.35));
 
-#contact a{
-  color:#8f83d1;
-
-  text-decoration:none;
-}
-
-#contact a:hover{
-  color:#ffffff;
+  transform:translateY(-1px);
 }
 
 
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer{
-  margin-top:20px;
-
-  border-top:
-    1px solid rgba(91,75,158,.25);
-
-  padding:45px 0;
-
-  text-align:center;
-
-  color:#888;
-}
-
-
-/* =====================================================
-   SCROLLBAR
-===================================================== */
-
-::-webkit-scrollbar{
-  width:10px;
-}
-
-::-webkit-scrollbar-track{
-  background:#111315;
-}
-
-::-webkit-scrollbar-thumb{
-  background:#555;
-
-  border-radius:20px;
-}
-
-::-webkit-scrollbar-thumb:hover{
-  background:#5b4b9e;
-}
-
-
-/* =====================================================
-   LINKS
-===================================================== */
-
-a{
-  transition:.3s;
-}
-
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
-@media (max-width:1000px){
-
-  .profile-grid{
-    grid-template-columns:1fr;
-
-    text-align:center;
-  }
-
-  .profile-photo img{
-    max-width:260px;
-
-    height:260px;
-  }
-
-  .contact-box{
-    text-align:left;
-  }
-
-  .keywords{
-    justify-content:center;
-  }
-
-  .social-icons{
-    justify-content:center;
-  }
-
-  .doodle-text{
-    font-size:3.2rem;
-  }
-
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
+/* -----------------------------------------------------
+   Mobile
+----------------------------------------------------- */
 
 @media (max-width:700px){
 
-  nav{
-    flex-direction:column;
-
-    height:auto;
-
-    padding:18px 0;
-
-    gap:16px;
-  }
-
-  nav ul{
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    gap:14px;
-  }
-
-  .profile{
-    padding-top:190px;
-  }
-
-  .profile-tabs{
-    top:150px;
-
-    overflow-x:auto;
-  }
-
-  .tab-btn{
-    padding:
-      14px
-      14px;
-
-    white-space:nowrap;
-  }
-
   .doodle-name{
-    width:100%;
-
-    padding:
-      30px
-      0
-      40px;
-
-    overflow:hidden;
+    padding:20px 4px 28px;
   }
 
   .doodle-text{
-    justify-content:center;
-
-    font-size:
-      clamp(
-        2.25rem,
-        10vw,
-        3.3rem
-      );
-
-    letter-spacing:-2px;
-
-    line-height:1;
-
-    text-align:center;
+    font-size:2.35rem;
+    letter-spacing:-1px;
   }
 
-  .doodle-glow{
-    inset:
-      -50px
-      -80px;
+  .star-field{
+    inset:-30px -35px;
   }
-
-  .light-orbit{
-    transform:scale(.7);
-  }
-
-  .light-blue{
-    left:2%;
-  }
-
-  .light-orange{
-    right:0;
-  }
-
-  h2{
-    font-size:1.6rem;
-  }
-
-  .tagline{
-    font-size:.92rem;
-  }
-
-  body{
-    font-size:16px;
-  }
-
-  .container{
-    width:92%;
-  }
-
-  .button{
-    width:100%;
-
-    text-align:center;
-  }
-
-}
-
-
-/* =====================================================
-   REDUCED MOTION
-===================================================== */
-
-@media (prefers-reduced-motion:reduce){
-
-  html{
-    scroll-behavior:auto;
-  }
-
-  .doodle-text,
-  .doodle-glow,
-  .light-orbit,
-  .shine,
-  .profile-main,
-  .profile-photo{
-    animation:none !important;
-  }
-
-}
-
-
-/* =====================================================
-   FADE-IN
-===================================================== */
-
-@keyframes fadeIn{
-
-  from{
-    opacity:0;
-
-    transform:
-      translateY(25px);
-  }
-
-  to{
-    opacity:1;
-
-    transform:
-      translateY(0);
-  }
-
 }
