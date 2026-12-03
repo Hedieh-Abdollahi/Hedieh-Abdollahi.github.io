@@ -88,7 +88,7 @@ nav ul li a.active{
 
 .profile{
   padding-top:70px;
-  padding-bottom:20px;
+  padding-bottom:0;
 }
 
 .profile-grid{
@@ -219,7 +219,7 @@ h1{
   display:flex;
   flex-wrap:wrap;
   gap:18px;
-  margin-bottom:18px;
+  margin-bottom:0;
 }
 
 .social-icons a{
@@ -310,7 +310,7 @@ h1{
 /* ---------- Page sections (continuous, no tabs) ---------- */
 
 .page-section{
-  padding:20px 0 60px;
+  padding:10px 0 60px;
   border-top:1px solid rgba(91,75,158,.2);
 }
 
@@ -584,4 +584,9 @@ a{
     opacity:1;
     transform:translateY(0);
   }
+}
+
+/* ---------- Remove empty space under icons ---------- */
+.profile-main > *:last-child{
+  margin-bottom:0;
 }
