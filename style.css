@@ -242,14 +242,15 @@ h1{
   transform:translateY(-4px);
 }
 
-/* ---------- Hide ResearchGate, NED and CV icons ---------- */
-.social-icons a[href*="researchgate"],
+/* ---------- Hide NED, CV, GitHub and NASA ADS icons ---------- */
 .social-icons a[href*="ned.ipac"],
 .social-icons a[href*="ned"],
 .social-icons a[href*=".pdf"],
 .social-icons a[href*="cv"],
 .social-icons a[href*="CV"],
-.social-icons a:has(.fa-researchgate),
+.social-icons a[href*="github.com"],
+.social-icons a[href*="adsabs"],
+.social-icons a:has(.fa-github),
 .social-icons a:has(.fa-file),
 .social-icons a:has(.fa-file-pdf),
 .social-icons a:has(.fa-file-lines){
