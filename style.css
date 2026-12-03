@@ -242,6 +242,20 @@ h1{
   transform:translateY(-4px);
 }
 
+/* ---------- Hide ResearchGate, NED and CV icons ---------- */
+.social-icons a[href*="researchgate"],
+.social-icons a[href*="ned.ipac"],
+.social-icons a[href*="ned"],
+.social-icons a[href*=".pdf"],
+.social-icons a[href*="cv"],
+.social-icons a[href*="CV"],
+.social-icons a:has(.fa-researchgate),
+.social-icons a:has(.fa-file),
+.social-icons a:has(.fa-file-pdf),
+.social-icons a:has(.fa-file-lines){
+  display:none !important;
+}
+
 .nav-icons a{
   border-color:rgba(216,180,120,.6);
 }
